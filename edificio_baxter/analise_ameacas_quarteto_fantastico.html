@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Análise de Ameaças - Quarteto Fantástico</title>
+
+
+<style>
+
+/* =========================================================
+   CONFIGURAÇÕES GERAIS
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+
+    background:
+        radial-gradient(
+            circle at center,
+            #182029 0%,
+            #080b0f 70%
+        );
+
+    color: white;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    min-height: 100vh;
+
+}
+
+
+/* =========================================================
+   PAINEL
+   ========================================================= */
+
+.painel {
+
+    width: 950px;
+
+    max-width: 95%;
+
+    margin: 50px auto;
+
+    background: #10151b;
+
+    border: 2px solid #53606d;
+
+    box-shadow:
+        0 0 30px rgba(0,0,0,.8),
+        0 0 5px rgba(120,150,170,.2);
+
+    padding: 30px;
+
+}
+
+
+/* =========================================================
+   TÍTULO
+   ========================================================= */
+
+.titulo {
+
+    text-align: center;
+
+    border-bottom: 2px solid #53606d;
+
+    padding-bottom: 20px;
+
+    margin-bottom: 25px;
+
+}
+
+.titulo h1 {
+
+    font-size: 32px;
+
+    letter-spacing: 4px;
+
+    text-shadow:
+        0 0 10px rgba(255,255,255,.15);
+
+}
+
+.titulo p {
+
+    margin-top: 8px;
+
+    color: #8d9aa6;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* =========================================================
+   CABEÇALHO DA LISTA
+   ========================================================= */
+
+.cabecalho-lista {
+
+    display: grid;
+
+    grid-template-columns:
+        50px
+        70px
+        1fr
+        180px;
+
+    align-items: center;
+
+    padding: 0 15px;
+
+    margin-bottom: 6px;
+
+}
+
+.cabecalho-nome,
+.cabecalho-nivel {
+
+    color: #687580;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+}
+
+.cabecalho-nivel {
+
+    text-align: center;
+
+}
+
+
+/* =========================================================
+   LISTA
+   ========================================================= */
+
+.lista {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+}
+
+
+/* =========================================================
+   BOTÃO DO QUARTETO FANTÁSTICO
+   ========================================================= */
+
+.\34 f {
+
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        50px
+        70px
+        1fr
+        180px;
+
+    align-items: center;
+
+    background: #171d24;
+
+    border: 1px solid #303a44;
+
+    padding: 10px 15px;
+
+    color: white;
+
+    cursor: pointer;
+
+    transition: .2s;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    text-align: left;
+
+}
+
+.\34 f:hover {
+
+    background: #202831;
+
+    border-color: #687987;
+
+    transform: scale(1.01);
+
+    box-shadow:
+        0 0 12px rgba(100,130,150,.15);
+
+}
+
+
+/* =========================================================
+   NÚMERO
+   ========================================================= */
+
+.numero {
+
+    color: #687580;
+
+    font-size: 18px;
+
+}
+
+
+/* =========================================================
+   IMAGEM PEQUENA
+   ========================================================= */
+
+.imagem-personagem {
+
+    width: 55px;
+
+    height: 55px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border: 2px solid #53606d;
+
+    background: #0c1014;
+
+}
+
+
+/* =========================================================
+   NOME
+   ========================================================= */
+
+.nome {
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+}
+
+
+/* =========================================================
+   NÍVEL
+   ========================================================= */
+
+.nivel {
+
+    text-align: center;
+
+    padding: 10px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* =========================================================
+   CORES DOS NÍVEIS
+   ========================================================= */
+
+.extremo {
+
+    background: #a40000;
+
+    border: 1px solid #ff3333;
+
+    box-shadow:
+        0 0 10px rgba(255,0,0,.3);
+
+}
+
+.alto {
+
+    background: #a85800;
+
+    border: 1px solid #ff9d00;
+
+}
+
+.medio {
+
+    background: #777000;
+
+    border: 1px solid #e8dc00;
+
+}
+
+.baixo {
+
+    background: #276b35;
+
+    border: 1px solid #49c963;
+
+}
+
+
+/* =========================================================
+   ÁREA DE ANÁLISE
+   ========================================================= */
+
+.descricao {
+
+    margin-top: 60px;
+
+    padding-top: 30px;
+
+    border-top: 2px solid #53606d;
+
+}
+
+
+/* =========================================================
+   MONITOR
+   ========================================================= */
+
+.monitor {
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+
+        radial-gradient(
+            ellipse at center,
+            #17232a 0%,
+            #091014 70%,
+            #05080a 100%
+        );
+
+    border: 2px solid #485861;
+
+    box-shadow:
+
+        inset 0 0 50px rgba(0,0,0,.8),
+
+        0 0 20px rgba(70,100,110,.15);
+
+    padding: 30px;
+
+}
+
+
+/* =========================================================
+   SCANLINES
+   ========================================================= */
+
+.monitor::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 20;
+
+    background:
+
+        repeating-linear-gradient(
+
+            to bottom,
+
+            rgba(0,0,0,.18) 0px,
+
+            rgba(0,0,0,.18) 1px,
+
+            transparent 1px,
+
+            transparent 4px
+
+        );
+
+    animation:
+        scanlines 5s linear infinite;
+
+}
+
+
+/* =========================================================
+   LINHA DE VARREDURA
+   ========================================================= */
+
+.monitor::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 80px;
+
+    top: -80px;
+
+    pointer-events: none;
+
+    z-index: 21;
+
+    background:
+
+        linear-gradient(
+
+            to bottom,
+
+            transparent,
+
+            rgba(130,190,210,.08),
+
+            rgba(170,220,230,.18),
+
+            rgba(130,190,210,.04),
+
+            transparent
+
+        );
+
+    animation:
+        varredura 4s linear infinite;
+
+}
+
+
+/* =========================================================
+   ANIMAÇÕES CRT
+   ========================================================= */
+
+@keyframes scanlines {
+
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 0 100px;
+    }
+
+}
+
+
+@keyframes varredura {
+
+    from {
+        top: -80px;
+    }
+
+    to {
+        top: 100%;
+    }
+
+}
+
+
+/* =========================================================
+   CABEÇALHO DO MONITOR
+   ========================================================= */
+
+.monitor-topo {
+
+    position: relative;
+
+    z-index: 5;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    border-bottom: 1px solid #43515a;
+
+    padding-bottom: 12px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.sistema {
+
+    color: #8ca0aa;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+}
+
+
+.status {
+
+    color: #72d28c;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+}
+
+
+.status::before {
+
+    content: "●";
+
+    margin-right: 6px;
+
+}
+
+.status.falando::before {
+
+    color: #6fc6ff;
+
+    animation:
+        piscar .6s steps(1) infinite;
+
+}
+
+
+/* =========================================================
+   CABEÇALHO DO PERSONAGEM
+   ========================================================= */
+
+.descricao-titulo {
+
+    position: relative;
+
+    z-index: 5;
+
+    text-align: center;
+
+    margin-bottom: 30px;
+
+}
+
+
+.descricao-titulo h2 {
+
+    font-size: 30px;
+
+    letter-spacing: 4px;
+
+    text-shadow:
+
+        0 0 8px rgba(170,220,230,.2);
+
+}
+
+
+.descricao-titulo p {
+
+    margin-top: 8px;
+
+    color: #71818a;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* =========================================================
+   CONTEÚDO
+   ========================================================= */
+
+.conteudo-personagem {
+
+    position: relative;
+
+    z-index: 5;
+
+    display: grid;
+
+    grid-template-columns:
+        380px
+        1fr;
+
+    gap: 35px;
+
+    align-items: start;
+
+}
+
+
+/* =========================================================
+   IMAGEM GRANDE
+   ========================================================= */
+
+.imagem-grande-container {
+
+    height: 500px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background:
+
+        radial-gradient(
+            circle,
+            #1a242b,
+            #080d11 75%
+        );
+
+    border: 1px solid #3b4a53;
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+
+/* Moldura tecnológica */
+
+.imagem-grande-container::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 12px;
+
+    border: 1px solid rgba(130,160,170,.15);
+
+    pointer-events: none;
+
+}
+
+
+.imagem-grande {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(0 0 12px rgba(180,220,230,.12));
+
+}
+
+
+/* =========================================================
+   INFORMAÇÕES
+   ========================================================= */
+
+.informacoes {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+}
+
+
+.campo {
+
+    background: rgba(18,25,30,.85);
+
+    border: 1px solid #34434c;
+
+    padding: 15px;
+
+    position: relative;
+
+}
+
+
+.campo-titulo {
+
+    color: #72838d;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 8px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+}
+
+
+.campo-conteudo {
+
+    font-size: 19px;
+
+    font-weight: bold;
+
+}
+
+
+/* =========================================================
+   BOTÃO OUVIR POR CAMPO
+   ========================================================= */
+
+.botao-ouvir-campo {
+
+    background: transparent;
+
+    color: #6fa8bb;
+
+    border: 1px solid #3b4a53;
+
+    cursor: pointer;
+
+    font-size: 11px;
+
+    padding: 3px 7px;
+
+    letter-spacing: 1px;
+
+    transition: .2s;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+}
+
+.botao-ouvir-campo:hover {
+
+    background: #22303a;
+
+    color: white;
+
+}
+
+
+/* =========================================================
+   PODERES
+   ========================================================= */
+
+.poderes {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+}
+
+
+.poder {
+
+    background: #202b32;
+
+    border: 1px solid #4b5d67;
+
+    padding: 8px 11px;
+
+    font-size: 12px;
+
+    color: #c4cdd1;
+
+}
+
+
+/* =========================================================
+   DESCRIÇÃO
+   ========================================================= */
+
+.texto-descricao {
+
+    color: #adb8bd;
+
+    line-height: 1.6;
+
+    font-size: 14px;
+
+}
+
+
+/* =========================================================
+   CURSOR DE TERMINAL
+   ========================================================= */
+
+.cursor {
+
+    display: inline-block;
+
+    width: 8px;
+
+    height: 16px;
+
+    background: #8aaab5;
+
+    margin-left: 5px;
+
+    animation:
+        piscar .8s steps(1) infinite;
+
+}
+
+
+@keyframes piscar {
+
+    50% {
+        opacity: 0;
+    }
+
+}
+
+
+/* =========================================================
+   TEXTO ANALISANDO
+   ========================================================= */
+
+.analisando {
+
+    color: #9bb7c0;
+
+    font-family: monospace;
+
+    letter-spacing: 2px;
+
+    text-align: center;
+
+    padding: 15px;
+
+}
+
+
+/* =========================================================
+   CONTROLES DE NARRAÇÃO
+   ========================================================= */
+
+.controles-narracao {
+
+    position: relative;
+
+    z-index: 5;
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 25px;
+
+}
+
+.botao-ouvir,
+.botao-parar-fala {
+
+    flex: 1;
+
+    padding: 14px;
+
+    background: #172027;
+
+    color: white;
+
+    border: 1px solid #53606d;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    font-size: 13px;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    transition: .2s;
+
+}
+
+.botao-ouvir:hover,
+.botao-parar-fala:hover {
+
+    background: #26343d;
+
+    box-shadow:
+        0 0 10px rgba(100,140,150,.15);
+
+}
+
+.botao-parar-fala {
+
+    color: #ff8686;
+
+    border-color: #6d4343;
+
+}
+
+
+/* =========================================================
+   BOTÃO VOLTAR
+   ========================================================= */
+
+.botao-voltar {
+
+    position: relative;
+
+    z-index: 5;
+
+    margin-top: 12px;
+
+    width: 100%;
+
+    padding: 14px;
+
+    background: #172027;
+
+    color: white;
+
+    border: 1px solid #53606d;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    transition: .2s;
+
+}
+
+
+.botao-voltar:hover {
+
+    background: #26343d;
+
+    box-shadow:
+        0 0 10px rgba(100,140,150,.15);
+
+}
+
+
+/* =========================================================
+   LEGENDA
+   ========================================================= */
+
+.legenda {
+
+    margin-top: 40px;
+
+    border-top: 1px solid #53606d;
+
+    padding-top: 20px;
+
+}
+
+
+.legenda h2 {
+
+    font-size: 16px;
+
+    margin-bottom: 15px;
+
+    color: #aeb7bd;
+
+}
+
+
+.cores {
+
+    display: flex;
+
+    gap: 10px;
+
+}
+
+
+.cor {
+
+    flex: 1;
+
+    text-align: center;
+
+    padding: 10px;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+}
+
+
+/* =========================================================
+   RODAPÉ
+   ========================================================= */
+
+.rodape {
+
+    text-align: center;
+
+    margin-top: 25px;
+
+    color: #59646e;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
+
+@media (max-width: 750px) {
+
+    .painel {
+
+        width: 95%;
+
+        padding: 20px;
+
+    }
+
+
+    .\34 f {
+
+        grid-template-columns:
+            35px
+            55px
+            1fr;
+
+        gap: 10px;
+
+    }
+
+
+    .cabecalho-lista {
+
+        grid-template-columns:
+            35px
+            55px
+            1fr;
+
+        gap: 10px;
+
+    }
+
+    .cabecalho-nivel {
+
+        display: none;
+
+    }
+
+
+    .nivel {
+
+        grid-column: 3;
+
+    }
+
+
+    .conteudo-personagem {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .imagem-grande-container {
+
+        height: 400px;
+
+    }
+
+
+    .cores {
+
+        flex-direction: column;
+
+    }
+
+
+    .controles-narracao {
+
+        flex-direction: column;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="painel">
+
+
+<!-- =====================================================
+     TÍTULO
+     ===================================================== -->
+
+<div class="titulo">
+
+    <h1>ANÁLISE DE AMEAÇA</h1>
+
+    <p>Edifício Baxter</p>
+
+</div>
+
+
+<!-- =====================================================
+     LISTA
+     ===================================================== -->
+
+<div class="lista">
+
+
+<div class="cabecalho-lista">
+
+    <div></div>
+
+    <div></div>
+
+    <div class="cabecalho-nome">QUARTETO FANTÁSTICO</div>
+
+    <div class="cabecalho-nivel">NÍVEL DE AMEAÇA</div>
+
+</div>
+<button
+    class="4f"
+    onclick="mostrarPersonagem('senorfantastico')"
+>
+    <div class="numero">01</div>
+
+    <img
+        src="sr_fantastico.png"
+        class="imagem-personagem"
+        alt="Sr. Fantástico"
+    >
+
+    <div class="nome">
+        SR. FANTÁSTICO
+    </div>
+
+    <div class="nivel extremo">
+        EXTREMO
+    </div>
+</button>
+
+
+<button
+    class="4f"
+    onclick="mostrarPersonagem('mulherinvisivel')"
+>
+    <div class="numero">02</div>
+
+    <img
+        src="mulher_invisivel.png"
+        class="imagem-personagem"
+        alt="Mulher-Invisível"
+    >
+
+    <div class="nome">
+        MULHER-INVISÍVEL
+    </div>
+
+    <div class="nivel alto">
+        ALTO
+    </div>
+</button>
+
+
+<button
+    class="4f"
+    onclick="mostrarPersonagem('tochahumana')"
+>
+    <div class="numero">03</div>
+
+    <img
+        src="tocha_humana.png"
+        class="imagem-personagem"
+        alt="Tocha Humana"
+    >
+
+    <div class="nome">
+        TOCHA HUMANA
+    </div>
+
+    <div class="nivel alto">
+        ALTO
+    </div>
+</button>
+
+
+<button
+    class="4f"
+    onclick="mostrarPersonagem('coisa')"
+>
+    <div class="numero">04</div>
+
+    <img
+        src="coisa.png"
+        class="imagem-personagem"
+        alt="Coisa"
+    >
+
+    <div class="nome">
+        COISA
+    </div>
+
+    <div class="nivel medio">
+        MEDIO
+    </div>
+</button>
+
+
+</div>
+
+
+<!-- =====================================================
+     ÁREA DE ANÁLISE
+     ===================================================== -->
+
+<div
+    class="descricao"
+    id="descricao"
+>
+
+
+<div class="monitor">
+
+
+<!-- CABEÇALHO DO TERMINAL -->
+
+<div class="monitor-topo">
+
+    <div class="sistema">
+        LATVERIA // THREAT ANALYSIS SYSTEM
+    </div>
+
+    <div class="status" id="statusSistema">
+        SYSTEM ONLINE
+    </div>
+
+</div>
+
+
+<!-- TÍTULO -->
+
+<div class="descricao-titulo">
+
+    <h2 id="nomeDescricao">
+        SISTEMA PRONTO
+    </h2>
+
+    <p id="subtituloDescricao">
+        AGUARDANDO ALVO PARA ANÁLISE
+    </p>
+
+</div>
+
+
+<!-- CONTEÚDO -->
+
+<div class="conteudo-personagem">
+
+
+<!-- IMAGEM -->
+
+<div class="imagem-grande-container">
+
+    <img
+        id="imagemGrande"
+        class="imagem-grande"
+        src=""
+        alt=""
+    >
+
+</div>
+
+
+<!-- INFORMAÇÕES -->
+
+<div class="informacoes">
+
+
+<div class="campo">
+
+    <div class="campo-titulo">
+        <span>IDENTIDADE</span>
+        <button class="botao-ouvir-campo" onclick="ouvirCampo('nomeVerdadeiro')">🔊</button>
+    </div>
+
+    <div
+        class="campo-conteudo"
+        id="nomeVerdadeiro"
+    >
+        AGUARDANDO...
+    </div>
+
+</div>
+
+
+<div class="campo">
+
+    <div class="campo-titulo">
+        <span>NÍVEL DE AMEAÇA</span>
+        <button class="botao-ouvir-campo" onclick="ouvirCampo('nivelDescricao')">🔊</button>
+    </div>
+
+    <div
+        class="campo-conteudo"
+        id="nivelDescricao"
+    >
+        AGUARDANDO...
+    </div>
+
+</div>
+
+
+<div class="campo">
+
+    <div class="campo-titulo">
+        <span>PODERES E HABILIDADES</span>
+        <button class="botao-ouvir-campo" onclick="ouvirCampo('poderesDescricao')">🔊</button>
+    </div>
+
+    <div
+        class="poderes"
+        id="poderesDescricao"
+    >
+    </div>
+
+</div>
+
+
+<div class="campo">
+
+    <div class="campo-titulo">
+        <span>DESCRIÇÃO</span>
+        <button class="botao-ouvir-campo" onclick="ouvirCampo('textoDescricao')">🔊</button>
+    </div>
+
+    <div
+        class="texto-descricao"
+        id="textoDescricao"
+    >
+        NENHUM ALVO SELECIONADO.
+    </div>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<!-- CONTROLES DE NARRAÇÃO GERAL -->
+
+<div class="controles-narracao">
+
+    <button
+        class="botao-ouvir"
+        onclick="repetirNarracaoCompleta()"
+    >
+        🔊 OUVIR ANÁLISE COMPLETA
+    </button>
+
+    <button
+        class="botao-parar-fala"
+        onclick="pararFala()"
+    >
+        ⏹ PARAR NARRAÇÃO
+    </button>
+
+</div>
+
+
+<button
+    class="botao-voltar"
+    onclick="voltarLista()"
+>
+
+    ↑ VOLTAR PARA A LISTA
+
+</button>
+
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+     LEGENDA
+     ===================================================== -->
+
+<div class="legenda">
+
+<h2>
+    CLASSIFICAÇÃO DE AMEAÇA
+</h2>
+
+
+<div class="cores">
+
+    <div class="cor extremo">
+        EXTREMO
+    </div>
+
+    <div class="cor alto">
+        ALTO
+    </div>
+
+    <div class="cor medio">
+        MÉDIO
+    </div>
+
+    <div class="cor baixo">
+        BAIXO
+    </div>
+
+</div>
+
+</div>
+
+
+<div class="rodape">
+
+    ARQUIVO CONFIDENCIAL — LATVERIA
+
+</div>
+
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   BANCO DE DADOS
+   ========================================================= */
+
+const personagens = {
+
+    senorfantastico: {
+
+        nome: "SR. FANTÁSTICO",
+
+        identidade: "Reed Richards",
+
+        imagem: "sr_fantastico.png",
+
+        nivel: "EXTREMO",
+
+        classeNivel: "extremo",
+
+        poderes: [
+
+            "Elasticidade",
+            "Alongamento corporal",
+            "Grande inteligência",
+            "Resistência física",
+            "Capacidade científica",
+            "Conhecimento tecnológico"
+
+        ],
+
+        descricao:
+        "Reed Richards, conhecido como Sr. Fantástico, é um dos maiores cientistas do mundo. Sua capacidade de estender e deformar o próprio corpo, combinada com sua inteligência extraordinária, faz dele um dos principais membros do Quarteto Fantástico."
+    },
+
+
+    mulherinvisivel: {
+
+        nome: "MULHER-INVISÍVEL",
+
+        identidade: "Susan Storm Richards",
+
+        imagem: "mulher_invisivel.png",
+
+        nivel: "ALTO",
+
+        classeNivel: "alto",
+
+        poderes: [
+
+            "Invisibilidade",
+            "Campos de força",
+            "Manipulação de energia",
+            "Escudos protetores",
+            "Projeção de campos de força",
+            "Voo através de campos de força"
+
+        ],
+
+        descricao:
+        "Susan Storm Richards, conhecida como Mulher-Invisível, possui a capacidade de ficar invisível e criar poderosos campos de força. Seus poderes permitem proteção, contenção e ataques de grande intensidade."
+    },
+
+
+    tochahumana: {
+
+        nome: "TOCHA HUMANA",
+
+        identidade: "Johnny Storm",
+
+        imagem: "tocha_humana.png",
+
+        nivel: "ALTO",
+
+        classeNivel: "alto",
+
+        poderes: [
+
+            "Pirocinese",
+            "Manipulação de fogo",
+            "Voo",
+            "Rajadas de fogo",
+            "Superaquecimento",
+            "Forma de chama"
+
+        ],
+
+        descricao:
+        "Johnny Storm, conhecido como Tocha Humana, pode envolver seu corpo em chamas e controlar o fogo. Ele também pode voar e liberar grandes quantidades de energia térmica."
+    },
+
+
+    coisa: {
+
+        nome: "COISA",
+
+        identidade: "Ben Grimm",
+
+        imagem: "coisa.png",
+
+        nivel: "MÉDIO",
+
+        classeNivel: "medio",
+
+        poderes: [
+
+            "Força sobre-humana",
+            "Resistência extrema",
+            "Durabilidade elevada",
+            "Grande resistência física",
+            "Combate corpo a corpo",
+            "Superfície rochosa"
+
+        ],
+
+        descricao:
+        "Ben Grimm, conhecido como Coisa, possui um corpo formado por uma estrutura rochosa extremamente resistente. Sua enorme força e durabilidade fazem dele o principal combatente físico do Quarteto Fantástico."
+    }
+
+};
+
+
+/* =========================================================
+   ESTADO ATUAL
+   ========================================================= */
+
+let personagemAtual = null;
+
+let idAtual = null;
+
+
+/* =========================================================
+   WEB SPEECH API — SÍNTESE DE VOZ (TEXTO → VOZ)
+   ========================================================= */
+
+const sintese =
+    ("speechSynthesis" in window) ? window.speechSynthesis : null;
+
+let vozMaria = null;
+
+
+/* Procura a voz "Maria" entre as vozes do sistema e a fixa como única voz usada */
+
+function carregarVozMaria() {
+
+    if (!sintese) return;
+
+    const vozes = sintese.getVoices();
+
+    if (!vozes.length) return;
+
+
+    const status =
+        document.getElementById("statusVozMaria");
+
+
+    /* Procura qualquer voz cujo nome contenha "maria" (ex: Microsoft Maria - Portuguese (Brazil)) */
+
+    vozMaria =
+        vozes.find(v => v.name.toLowerCase().includes("maria"));
+
+
+    if (vozMaria) {
+
+        if (status) {
+            status.textContent = "VOZ: " + vozMaria.name;
+        }
+
+    } else {
+
+        /* Voz Maria não encontrada no sistema: usa a melhor voz em português disponível */
+
+        vozMaria =
+            vozes.find(v => v.lang === "pt-BR") ||
+            vozes.find(v => v.lang && v.lang.startsWith("pt")) ||
+            vozes[0];
+
+        if (status) {
+            status.textContent =
+                "VOZ \"MARIA\" NÃO ENCONTRADA — USANDO: " +
+                (vozMaria ? vozMaria.name : "PADRÃO DO SISTEMA");
+        }
+
+    }
+
+}
+
+
+if (sintese) {
+
+    carregarVozMaria();
+
+    sintese.onvoiceschanged = carregarVozMaria;
+
+}
+
+
+/* Fala um texto qualquer, cancelando qualquer fala anterior */
+
+function falar(texto) {
+
+    if (!sintese || !texto) return;
+
+    sintese.cancel();
+
+    const utterance =
+        new SpeechSynthesisUtterance(texto);
+
+    utterance.lang = "pt-BR";
+
+    if (vozMaria) {
+        utterance.voice = vozMaria;
+    }
+
+    utterance.rate = 1;
+    utterance.pitch = 1;
+
+    const status =
+        document.getElementById("statusSistema");
+
+    utterance.onstart = function() {
+        if (status) {
+            status.textContent = "NARRANDO ANÁLISE...";
+            status.classList.add("falando");
+        }
+    };
+
+    utterance.onend = function() {
+        if (status) {
+            status.textContent = "SYSTEM ONLINE";
+            status.classList.remove("falando");
+        }
+    };
+
+    sintese.speak(utterance);
+
+}
+
+
+/* Interrompe qualquer narração em andamento */
+
+function pararFala() {
+
+    if (sintese) {
+        sintese.cancel();
+    }
+
+    const status =
+        document.getElementById("statusSistema");
+
+    if (status) {
+        status.textContent = "SYSTEM ONLINE";
+        status.classList.remove("falando");
+    }
+
+}
+
+
+/* Narra o dossiê inteiro de um personagem */
+
+function narrarAnalise(personagem) {
+
+    const texto =
+        "Alvo identificado: " + personagem.nome + ". " +
+        "Identidade civil: " + personagem.identidade + ". " +
+        "Nível de ameaça: " + personagem.nivel + ". " +
+        "Poderes e habilidades: " +
+        personagem.poderes.join(", ") + ". " +
+        personagem.descricao;
+
+    falar(texto);
+
+}
+
+
+/* Botão "OUVIR ANÁLISE COMPLETA" */
+
+function repetirNarracaoCompleta() {
+
+    if (personagemAtual) {
+        narrarAnalise(personagemAtual);
+    }
+
+}
+
+
+/* Botões 🔊 individuais em cada campo (identidade, nível, poderes, descrição) */
+
+function ouvirCampo(idElemento) {
+
+    const elemento =
+        document.getElementById(idElemento);
+
+    if (!elemento) return;
+
+    falar(elemento.textContent);
+
+}
+
+
+/* =========================================================
+   MOSTRAR PERSONAGEM
+   ========================================================= */
+
+function mostrarPersonagem(id) {
+
+    const personagem =
+        personagens[id];
+
+    if (!personagem) return;
+
+
+    /* Interrompe qualquer narração anterior */
+
+    pararFala();
+
+
+    idAtual = id;
+
+    personagemAtual = personagem;
+
+
+    /* Ir para a área */
+
+    document
+        .getElementById("descricao")
+        .scrollIntoView({
+
+            behavior: "smooth",
+
+            block: "start"
+
+        });
+
+
+    /* Estado de análise */
+
+    document.getElementById("nomeDescricao")
+        .textContent = "ANALISANDO ALVO...";
+
+
+    document.getElementById("subtituloDescricao")
+        .textContent =
+        "ESTABELECENDO CONEXÃO COM O ARQUIVO";
+
+
+    document.getElementById("nomeVerdadeiro")
+        .textContent = "PROCESSANDO...";
+
+
+    document.getElementById("nivelDescricao")
+        .textContent = "CALCULANDO...";
+
+
+    document.getElementById("poderesDescricao")
+        .innerHTML = "";
+
+
+    document.getElementById("textoDescricao")
+        .textContent =
+        "ANÁLISE BIOMÉTRICA EM ANDAMENTO...";
+
+
+    document.getElementById("imagemGrande")
+        .style.opacity = "0";
+
+
+    /* Pequena espera para simular análise */
+
+    setTimeout(function() {
+
+
+        /* Nome */
+
+        document.getElementById("nomeDescricao")
+            .textContent =
+            personagem.nome;
+
+
+        /* Subtítulo */
+
+        document.getElementById("subtituloDescricao")
+            .textContent =
+            "ARQUIVO DE AMEAÇA — DADOS DO INDIVÍDUO";
+
+
+        /* Imagem */
+
+        const imagem =
+            document.getElementById("imagemGrande");
+
+
+        imagem.src =
+            personagem.imagem;
+
+        imagem.alt =
+            personagem.nome;
+
+
+        imagem.style.opacity = "1";
+
+
+        /* Identidade */
+
+        document.getElementById("nomeVerdadeiro")
+            .textContent =
+            personagem.identidade;
+
+
+        /* Nível */
+
+        const nivel =
+            document.getElementById("nivelDescricao");
+
+
+        nivel.textContent =
+            personagem.nivel;
+
+
+        nivel.className =
+            "campo-conteudo " +
+            personagem.classeNivel;
+
+
+        /* Poderes */
+
+        const poderes =
+            document.getElementById("poderesDescricao");
+
+
+        poderes.innerHTML = "";
+
+
+        personagem.poderes.forEach(function(poder) {
+
+
+            const elemento =
+                document.createElement("div");
+
+
+            elemento.className =
+                "poder";
+
+
+            elemento.textContent =
+                poder;
+
+
+            poderes.appendChild(elemento);
+
+
+        });
+
+
+        /* Descrição */
+
+        document.getElementById("textoDescricao")
+            .textContent =
+            personagem.descricao;
+
+
+        /* Narra automaticamente o dossiê completo */
+
+        narrarAnalise(personagem);
+
+
+    }, 700);
+
+}
+
+
+/* =========================================================
+   VOLTAR
+   ========================================================= */
+
+function voltarLista() {
+
+    pararFala();
+
+    document
+        .querySelector(".lista")
+        .scrollIntoView({
+
+            behavior: "smooth",
+
+            block: "start"
+
+        });
+
+}
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Banco de Ameaças Marvel</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    #182029 0%,
+                    #080b0f 70%
+                );
+
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .painel {
+            width: 900px;
+            max-width: 90%;
+
+            background: #10151b;
+
+            border: 2px solid #53606d;
+
+            box-shadow:
+                0 0 30px rgba(0,0,0,.8),
+                0 0 5px rgba(120,150,170,.2);
+
+            padding: 40px;
+        }
+
+        .titulo {
+            text-align: center;
+
+            border-bottom: 2px solid #53606d;
+
+            padding-bottom: 25px;
+            margin-bottom: 30px;
+        }
+
+        .titulo h1 {
+            font-size: 32px;
+            letter-spacing: 5px;
+        }
+
+        .titulo p {
+            margin-top: 10px;
+
+            color: #8d9aa6;
+
+            letter-spacing: 2px;
+        }
+
+        .lista {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .grupo {
+            width: 100%;
+
+            padding: 20px;
+
+            background: #171d24;
+
+            border: 1px solid #303a44;
+
+            color: white;
+
+            cursor: pointer;
+
+            text-align: left;
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            transition: .2s;
+        }
+
+        .grupo:hover {
+            background: #202831;
+
+            border-color: #687987;
+
+            transform: scale(1.02);
+
+            box-shadow:
+                0 0 15px rgba(100,130,150,.2);
+        }
+
+        .grupo h2 {
+            font-size: 20px;
+
+            letter-spacing: 3px;
+        }
+
+        .grupo p {
+            margin-top: 7px;
+
+            color: #71818a;
+
+            font-size: 12px;
+
+            letter-spacing: 1px;
+        }
+
+        .rodape {
+            text-align: center;
+
+            margin-top: 30px;
+
+            color: #59646e;
+
+            font-size: 11px;
+
+            letter-spacing: 2px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="painel">
+
+        <div class="titulo">
+
+            <h1>
+                BANCO DE AMEAÇAS
+            </h1>
+
+            <p>
+                SISTEMA DE ARQUIVOS MARVEL
+            </p>
+
+        </div>
+
+
+        <div class="lista">
+
+            <button
+                class="grupo"
+                onclick="abrirArquivo('instituto_xavier/analise_ameacas_x_men.html')"
+            >
+
+                <h2>
+                    X-MEN
+                </h2>
+
+                <p>
+                    ARQUIVO DE MUTANTES
+                </p>
+
+            </button>
+
+
+            <button
+                class="grupo"
+                onclick="abrirArquivo('edificio_baxter/analise_ameacas_quarteto_fantastico.html')"
+            >
+
+                <h2>
+                    QUARTETO FANTÁSTICO
+                </h2>
+
+                <p>
+                    ARQUIVO DO EDIFÍCIO BAXTER
+                </p>
+
+            </button>
+
+
+            <button
+                class="grupo"
+                onclick="abrirArquivo('iniciativa_vingadores/analise-ameacas-vingadores.html')"
+            >
+
+                <h2>
+                    VINGADORES
+                </h2>
+
+                <p>
+                    ARQUIVO DOS VINGADORES
+                </p>
+
+            </button>
+        </div>
+
+
+        <div class="rodape">
+
+            ARQUIVO CENTRAL — ACESSO RESTRITO
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        function abrirArquivo(arquivo) {
+
+            window.location.href = arquivo;
+
+        }
+
+    </script>
+
+</body>
+
+</html>
